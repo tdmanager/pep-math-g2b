@@ -1,0 +1,8 @@
+node_modules/
+server.js
+package.json
+tests/
+README.md
+PROMPT_FOR_GEMINI.md
+HANDOFF.md
+.gitignore

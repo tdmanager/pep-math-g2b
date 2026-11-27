@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="二下数学" />
+  <title>二年级下册数学 · 趣味闯关记课本</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/styles.css?v=1" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+      <div class="brand" id="btn-home-logo" role="button" tabindex="0" aria-label="返回课本目录">
+        <span class="brand-book" id="brand-book-icon">🧮</span>
+        <div class="brand-titles">
+          <h1 id="brand-book-title">二年级下册 · 数学</h1>
+          <p>人教版课本同步口算与必背秘籍</p>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="star-counter" title="全册九大单元累计星星">
+          <span>⭐</span>
+          <strong id="total-stars-text">0 / 27</strong>
+        </div>
+        <button id="btn-sound-toggle" type="button" class="sound-toggle-btn" aria-label="切换声音开关">
+          🔊 声音开
+        </button>
+      </div>
+    </header>
+
+    <!-- 画面一：全册九大单元目录页 -->
+    <main id="screen-home" class="screen active" aria-label="二年级下册数学目录">
+      <!-- 搜索知识点/口诀栏 -->
+      <div class="lesson-search-bar">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="lesson-search-input"
+          type="search"
+          class="lesson-search-input"
+          placeholder="搜知识点或口诀（如：余数、对称、千克、数独、正字…）"
+          autocomplete="off"
+        />
+        <button id="btn-search-clear" type="button" class="search-clear-btn hidden" aria-label="清空搜索">✕</button>
+      </div>
+
+      <!-- 搜索结果直达面板 -->
+      <section id="search-results-panel" class="search-results-panel hidden" aria-label="搜索结果"></section>
+
+      <!-- 欢迎横幅与全册随机闯关 -->
+      <section id="welcome-banner" class="welcome-banner">
+        <div class="welcome-info">
+          <div class="welcome-title" id="welcome-book-heading">🚀 数学小侦探 · 闯关集齐 27 颗星！</div>
+          <div class="welcome-sub" id="welcome-progress-desc">涵盖人教版二下全部 9 大单元 90 个必考知识点</div>
+          <div class="total-bar-track">
+            <div id="total-bar-fill" class="total-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button id="btn-random-all" type="button" class="random-play-btn">
+          🎲 全册随机闯关
+        </button>
+      </section>
+
+      <!-- 两大提分法宝工具条：必背黄金口诀卡 + 智能错题消灭本 -->
+      <section class="toolkit-bar" aria-label="数学速记工具箱">
+        <button id="btn-toggle-formulas" type="button" class="tool-card-btn formula-btn">
+          <span class="t-icon">🌟</span>
+          <div class="t-meta">
+            <strong>必背 8 大口诀卡</strong>
+            <small id="formula-btn-sub">点我一秒展开速背</small>
+          </div>
+        </button>
+
+        <button id="btn-open-wrong" type="button" class="tool-card-btn wrong-btn">
+          <span class="t-icon">🎯</span>
+          <div class="t-meta">
+            <strong>消灭错题本</strong>
+            <small id="wrong-count-text">当前 0 道错题</small>
+          </div>
+        </button>
+      </section>
+
+      <!-- 必背 8 大黄金口诀折叠面板 -->
+      <section id="formula-drawer" class="formula-drawer hidden" aria-label="全册必背黄金口诀">
+        <div class="formula-drawer-head">
+          <h3>👑 二年级下册数学 · 期末必背黄金口诀</h3>
+          <button id="btn-close-formulas" type="button" class="mini-close-btn">收起 ▲</button>
+        </div>
+        <div id="formula-cards-grid" class="formula-cards-grid"></div>
+      </section>
+
+      <!-- 九大单元卡片列表 -->
+      <section id="unit-cards-list" class="unit-cards-list" aria-label="九个单元列表"></section>
+
+      <!-- 早教班系列科目互通底部栏 -->
+      <footer class="home-footer">
+        <div class="sibling-links">
+          <span>📚 早教班同步乐园：</span>
+          <a href="https://keben.zaojiaoban.net" target="_blank" rel="noopener">📕 二年级语文</a>
+          <span>·</span>
+          <a href="https://ipa.zaojiaoban.net" target="_blank" rel="noopener">🎵 音标奇趣岛</a>
+        </div>
+        <button id="btn-reset-stars" type="button" class="subtle-reset-btn">重置星星与错题记录</button>
+      </footer>
+    </main>
+
+    <!-- 画面二：单元趣味闯关页 -->
+    <main id="screen-unit" class="screen" aria-label="单元趣味闯关">
+      <div class="unit-nav-bar">
+        <button id="btn-back-home" type="button" class="back-btn">← 返回目录</button>
+        <div class="unit-current-name" id="unit-header-title">第一单元</div>
+        <div class="unit-header-stars" id="unit-header-stars">☆☆☆</div>
+      </div>
+
+      <!-- 本单元单节知识点筛选胶囊 -->
+      <div id="unit-lesson-chips" class="lesson-filter-scroll" role="tablist" aria-label="按小节筛选"></div>
+
+      <!-- 四个大模式切换按钮 -->
+      <nav id="mode-tabs" class="mode-tabs" aria-label="选择学习或闯关方式">
+        <button type="button" class="mode-tab active" data-mode="read">
+          <span class="m-icon">📖</span>
+          <span class="m-name">学秘籍</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="bubble">
+          <span class="m-icon">🫧</span>
+          <span class="m-name">戳泡泡</span>
+          <span class="m-star" id="tab-star-bubble"></span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="spell">
+          <span class="m-icon">🧩</span>
+          <span class="m-name">拼口诀</span>
+          <span class="m-star" id="tab-star-spell"></span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="match">
+          <span class="m-icon">🃏</span>
+          <span class="m-name">消消乐</span>
+          <span class="m-star" id="tab-star-match"></span>
+        </button>
+      </nav>
+
+      <!-- 模式 1：📖 学秘籍 -->
+      <section id="panel-read" class="game-panel active">
+        <div class="read-toolbar">
+          <span class="read-tip-text">💡 点喇叭听讲解，点答案框可自测，熟悉后闯关拿星！</span>
+          <button id="btn-toggle-mask" type="button" class="mask-toggle-btn">🙈 遮住答案考自己</button>
+        </div>
+        <div id="read-cards-container" class="read-cards-list"></div>
+        <div class="panel-bottom-cta">
+          <button id="btn-read-go-play" type="button" class="primary-big-btn">🫧 秘籍学会啦，去戳泡泡闯关！</button>
+        </div>
+      </section>
+
+      <!-- 模式 2：🫧 戳泡泡 -->
+      <section id="panel-bubble" class="game-panel">
+        <div id="bubble-play-box" class="stage-box">
+          <div class="stage-progress-row">
+            <span id="bubble-lesson-tag" class="lesson-badge">课本同步</span>
+            <span id="bubble-step-text" class="step-counter">第 1 / 8 题</span>
+          </div>
+          <div class="mini-progress-track">
+            <div id="bubble-progress-fill" class="mini-progress-fill" style="width: 12.5%"></div>
+          </div>
+
+          <div class="question-board">
+            <p id="bubble-question-text" class="question-big-text"></p>
+            <button id="btn-bubble-speak" type="button" class="speak-chip-btn">🔊 听题目讲解</button>
+          </div>
+
+          <p class="gentle-guide">👇 算一算、想一想，戳破正确答案的大泡泡：</p>
+          <div id="bubble-pond" class="bubble-pond"></div>
+
+          <div id="bubble-feedback" class="gentle-feedback hidden"></div>
+          <button id="btn-bubble-next" type="button" class="primary-big-btn hidden">记住口诀啦，下一题 ➡️</button>
+        </div>
+
+        <div id="bubble-finish-box" class="finish-box hidden"></div>
+      </section>
+
+      <!-- 模式 3：🧩 拼口诀 / 拼算式 -->
+      <section id="panel-spell" class="game-panel">
+        <div id="spell-play-box" class="stage-box">
+          <div class="stage-progress-row">
+            <span id="spell-lesson-tag" class="lesson-badge">核心口诀</span>
+            <span id="spell-step-text" class="step-counter">第 1 / 6 题</span>
+          </div>
+          <div class="mini-progress-track">
+            <div id="spell-progress-fill" class="mini-progress-fill" style="width: 16.6%"></div>
+          </div>
+
+          <div class="question-board">
+            <p id="spell-prompt-text" class="question-big-text"></p>
+            <button id="btn-spell-speak" type="button" class="speak-chip-btn">🔊 听口诀提示</button>
+          </div>
+
+          <p class="gentle-guide">👇 按顺序点下方数字/字块填入空格（点空格可撤回）：</p>
+          <div id="spell-slots" class="spell-slots"></div>
+          <div id="spell-tiles" class="spell-tiles"></div>
+
+          <div class="helper-btn-row" id="spell-helper-row">
+            <button id="btn-spell-clear" type="button" class="secondary-btn">🔄 清空重填</button>
+            <button id="btn-spell-hint" type="button" class="secondary-btn">💡 提示一格</button>
+          </div>
+
+          <div id="spell-feedback" class="gentle-feedback hidden"></div>
+          <button id="btn-spell-retry" type="button" class="primary-big-btn hidden">🔄 看清啦，亲手再拼一遍！</button>
+        </div>
+
+        <div id="spell-finish-box" class="finish-box hidden"></div>
+      </section>
+
+      <!-- 模式 4：🃏 算式消消乐 -->
+      <section id="panel-match" class="game-panel">
+        <div id="match-play-box" class="stage-box">
+          <div class="stage-progress-row">
+            <span class="gentle-guide" style="margin:0;">👉 先点一张<strong class="txt-orange">橙色题目卡</strong>，再找配对的<strong class="txt-blue">蓝色答案卡</strong>！</span>
+            <span id="match-step-text" class="step-counter">已消 0 / 6 对</span>
+          </div>
+
+          <div id="match-grid" class="match-grid"></div>
+        </div>
+
+        <div id="match-finish-box" class="finish-box hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 轻提示与撒花庆祝层 -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script src="js/data-u1-u5.js?v=1"></script>
+  <script src="js/data-u6-u9.js?v=1"></script>
+  <script src="js/math-data.js?v=1"></script>
+  <script src="js/audio.js?v=1"></script>
+  <script src="js/game-logic.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

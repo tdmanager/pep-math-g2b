@@ -1,0 +1,9 @@
+{
+  "name": "二年级下册数学 · 趣味闯关岛",
+  "short_name": "二下数学",
+  "description": "人教版小学数学二年级下册同步趣味口算与核心知识点记忆游戏",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6FAFF",
+  "theme_color": "#2563EB"
+}
